@@ -13,18 +13,12 @@ import org.eclipse.jgit.lib.ObjectId;
 import org.eclipse.jgit.lib.Repository;
 import org.junit.Before;
 import org.junit.Test;
-import org.junit.runner.RunWith;
-import org.powermock.core.classloader.annotations.PrepareForTest;
-import org.powermock.modules.junit4.PowerMockRunner;
+import org.mockito.MockedStatic;
 
 import static java.util.Collections.singleton;
 import static org.junit.Assert.*;
 import static org.mockito.Mockito.*;
-import static org.powermock.api.mockito.PowerMockito.mock;
-import static org.powermock.api.mockito.PowerMockito.mockStatic;
 
-@RunWith(PowerMockRunner.class)
-@PrepareForTest(PorcelainApi.class)
 public class JGitChangeScopeResolverTest {
     private RevisionResolver revisionResolver;
     private JGitChangeScopeResolver jGitChangeScopeResolver;
@@ -52,12 +46,13 @@ public class JGitChangeScopeResolverTest {
         when(status.getChanged()).thenReturn(singleton("scm/src/main/java/com/sandboni/core/scm/resolvers/RevisionResolver.java"));
         when(status.getAdded()).thenReturn(singleton("scm/src/main/java/com/sandboni/core/scm/resolvers/BlameResolver.java"));
 
-        mockStatic(PorcelainApi.class);
-        when(PorcelainApi.call(any(), any())).thenReturn(status);
+        try (MockedStatic<PorcelainApi> mockedPorcelainApi = mockStatic(PorcelainApi.class)) {
+            mockedPorcelainApi.when(() -> PorcelainApi.call(any(), any())).thenReturn(status);
 
-        RevisionScope<ObjectId> scope = revisionResolver.resolve(DiffConstants.LATEST_COMMIT, DiffConstants.LOCAL_CHANGES_NOT_COMMITTED);
-        ChangeScope<Change> changeScope = jGitChangeScopeResolver.getChangeScope(scope);
-        assertNotNull(changeScope);
+            RevisionScope<ObjectId> scope = revisionResolver.resolve(DiffConstants.LATEST_COMMIT, DiffConstants.LOCAL_CHANGES_NOT_COMMITTED);
+            ChangeScope<Change> changeScope = jGitChangeScopeResolver.getChangeScope(scope);
+            assertNotNull(changeScope);
+        }
     }
 
     @Test
@@ -66,11 +61,12 @@ public class JGitChangeScopeResolverTest {
         when(status.hasUncommittedChanges()).thenReturn(true);
         when(status.getModified()).thenReturn(singleton("scm/src/main/java/com/sandboni/core/scm/resolvers/ChangeScopeResolver.java"));
 
-        mockStatic(PorcelainApi.class);
-        when(PorcelainApi.call(any(), any())).thenReturn(status);
+        try (MockedStatic<PorcelainApi> mockedPorcelainApi = mockStatic(PorcelainApi.class)) {
+            mockedPorcelainApi.when(() -> PorcelainApi.call(any(), any())).thenReturn(status);
 
-        RevisionScope<ObjectId> scope = revisionResolver.resolve(DiffConstants.LATEST_COMMIT, DiffConstants.LOCAL_CHANGES_NOT_COMMITTED);
-        ChangeScope<Change> changeScope = jGitChangeScopeResolver.getChangeScope(scope);
-        assertNotNull(changeScope);
+            RevisionScope<ObjectId> scope = revisionResolver.resolve(DiffConstants.LATEST_COMMIT, DiffConstants.LOCAL_CHANGES_NOT_COMMITTED);
+            ChangeScope<Change> changeScope = jGitChangeScopeResolver.getChangeScope(scope);
+            assertNotNull(changeScope);
+        }
     }
 }

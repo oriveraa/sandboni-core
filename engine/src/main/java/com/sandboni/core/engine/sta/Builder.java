@@ -6,7 +6,7 @@ import com.sandboni.core.engine.sta.graph.Edge;
 import com.sandboni.core.engine.sta.graph.LinkFactory;
 import com.sandboni.core.engine.sta.graph.LinkType;
 import com.sandboni.core.engine.sta.graph.vertex.Vertex;
-import org.jgrapht.DirectedGraph;
+import org.jgrapht.Graph;
 import org.jgrapht.graph.DefaultDirectedGraph;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -19,7 +19,7 @@ public class Builder {
 
     private static final Logger log = LoggerFactory.getLogger(Builder.class);
 
-    private Supplier<DirectedGraph<Vertex, Edge>> graphSupplier = new CachingSupplier<>(this::buildGraph);
+    private Supplier<Graph<Vertex, Edge>> graphSupplier = new CachingSupplier<>(this::buildGraph);
     private final Context context;
     private FilterIndicator filterIndicator;
 
@@ -32,13 +32,13 @@ public class Builder {
         this.filterIndicator = filterIndicator;
     }
 
-    public DirectedGraph<Vertex, Edge> getGraph() {
+    public Graph<Vertex, Edge> getGraph() {
         return graphSupplier.get();
     }
 
-    private DirectedGraph<Vertex, Edge> buildGraph() {
+    private Graph<Vertex, Edge> buildGraph() {
         Instant start = Instant.now();
-        DirectedGraph<Vertex, Edge> graph = new DefaultDirectedGraph<>(Edge.class);
+        Graph<Vertex, Edge> graph = new DefaultDirectedGraph<>(Edge.class);
         //reversing direction
         context.getLinks().sequential().forEach(l -> add(graph, l.getCallee(), l.getCaller(), l.getLinkType()));
         Instant finish = Instant.now();
@@ -50,7 +50,7 @@ public class Builder {
         return graph;
     }
 
-    private void add(DirectedGraph<Vertex, Edge> graph, Vertex source, Vertex target, LinkType linkType) {
+    private void add(Graph<Vertex, Edge> graph, Vertex source, Vertex target, LinkType linkType) {
         graph.addVertex(source);
         graph.addVertex(target);
         Edge edge = graph.addEdge(source, target);

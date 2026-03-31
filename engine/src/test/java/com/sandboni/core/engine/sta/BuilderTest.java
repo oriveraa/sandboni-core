@@ -6,7 +6,7 @@ import com.sandboni.core.engine.sta.graph.LinkFactory;
 import com.sandboni.core.engine.sta.graph.vertex.TestVertex;
 import com.sandboni.core.engine.sta.graph.vertex.Vertex;
 import com.sandboni.core.scm.scope.ChangeScopeImpl;
-import org.jgrapht.DirectedGraph;
+import org.jgrapht.Graph;
 import org.junit.Before;
 import org.junit.Test;
 
@@ -55,7 +55,7 @@ public class BuilderTest {
 
     @Test
     public void getGraph() {
-        DirectedGraph<Vertex, Edge> graph = builder.getGraph();
+        Graph<Vertex, Edge> graph = builder.getGraph();
         assertNotNull(graph);
         assertEquals(graph, builder.getGraph());
     }
@@ -67,7 +67,7 @@ public class BuilderTest {
 
     @Test
     public void verticesAreIncluded() {
-        DirectedGraph<Vertex, Edge> graph = builder.getGraph();
+        Graph<Vertex, Edge> graph = builder.getGraph();
         assertEquals(7, graph.vertexSet().size());
         assertTrue(graph.containsVertex(modified));
         assertTrue(graph.containsVertex(modifiedUncovered));
@@ -80,7 +80,7 @@ public class BuilderTest {
 
     @Test
     public void edgesAreIncluded() {
-        DirectedGraph<Vertex, Edge> graph = builder.getGraph();
+        Graph<Vertex, Edge> graph = builder.getGraph();
         Set<Edge> edges = graph.edgeSet();
         assertEquals(6, edges.size());
 
