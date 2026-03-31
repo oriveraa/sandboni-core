@@ -18,9 +18,7 @@ import org.eclipse.jgit.lib.ObjectId;
 import org.eclipse.jgit.lib.Repository;
 import org.junit.Before;
 import org.junit.Test;
-import org.junit.runner.RunWith;
-import org.powermock.core.classloader.annotations.PrepareForTest;
-import org.powermock.modules.junit4.PowerMockRunner;
+import org.mockito.MockedStatic;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -30,12 +28,10 @@ import java.util.Set;
 import static com.sandboni.core.scm.resolvers.CliChangeScopeResolver.NON_EXISTING_FILE;
 import static java.util.Collections.singletonList;
 import static org.junit.Assert.*;
-import static org.mockito.Matchers.any;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.mockStatic;
 import static org.mockito.Mockito.when;
-import static org.powermock.api.mockito.PowerMockito.mockStatic;
 
-@RunWith(PowerMockRunner.class)
-@PrepareForTest(GitDiffRunner.class)
 public class CliChangeScopeResolverTest {
     private RevisionResolver revisionResolver;
     private CliChangeScopeResolver changeScopeResolver;
@@ -49,113 +45,111 @@ public class CliChangeScopeResolverTest {
 
     @Test
     public void testComputeChangeScopeFromGitDiffOutput_deletedFile() throws SourceControlException {
-        mockStatic(GitDiffRunner.class);
-
         Diff diff = getChangeScopeDeletedFile();
 
-        when(GitDiffRunner.diff(any(), any())).thenReturn(singletonList(diff));
+        try (MockedStatic<GitDiffRunner> mockedGitDiffRunner = mockStatic(GitDiffRunner.class)) {
+            mockedGitDiffRunner.when(() -> GitDiffRunner.diff(any(), any())).thenReturn(singletonList(diff));
 
-        RevisionScope<ObjectId> scope = revisionResolver.resolve("fc776fe5e50", "e6f7c3d2954d6");
-        ChangeScope<Change> changeScope = changeScopeResolver.getChangeScope(scope);
+            RevisionScope<ObjectId> scope = revisionResolver.resolve("fc776fe5e50", "e6f7c3d2954d6");
+            ChangeScope<Change> changeScope = changeScopeResolver.getChangeScope(scope);
 
-        assertNotNull(changeScope);
-        assertTrue(changeScope.getAllAffectedClasses().isEmpty());
+            assertNotNull(changeScope);
+            assertTrue(changeScope.getAllAffectedClasses().isEmpty());
+        }
     }
 
     @Test
     public void testComputeChangeScopeFromGitDiffOutput_OneDiffOneHunk() throws SourceControlException {
-        mockStatic(GitDiffRunner.class);
-
         Diff diff = getChangeScopeResolverDiff();
 
-        when(GitDiffRunner.diff(any(), any())).thenReturn(singletonList(diff));
+        try (MockedStatic<GitDiffRunner> mockedGitDiffRunner = mockStatic(GitDiffRunner.class)) {
+            mockedGitDiffRunner.when(() -> GitDiffRunner.diff(any(), any())).thenReturn(singletonList(diff));
 
-        RevisionScope<ObjectId> scope = revisionResolver.resolve("fc776fe5e50", "e6f7c3d2954d6");
-        ChangeScope<Change> changeScope = changeScopeResolver.getChangeScope(scope);
+            RevisionScope<ObjectId> scope = revisionResolver.resolve("fc776fe5e50", "e6f7c3d2954d6");
+            ChangeScope<Change> changeScope = changeScopeResolver.getChangeScope(scope);
 
-        String fileName = "com/sandboni/core/scm/resolvers/ChangeScopeResolver.java";
-        assertNotNull(changeScope);
-        List<Change> changes = changeScope.getChanges(fileName);
-        assertNotNull(changes);
-        assertEquals(1, changes.size());
-        Change change = changes.get(0);
-        assertEquals(fileName, change.getFilename());
-        assertEquals(ChangeType.DELETE, change.getType());
-        Set<Integer> linesChanged = change.getLinesChanged();
-        assertNotNull(linesChanged);
-        assertEquals(2, linesChanged.size());
-        assertTrue(linesChanged.contains(10));
-        assertTrue(linesChanged.contains(11));
+            String fileName = "com/sandboni/core/scm/resolvers/ChangeScopeResolver.java";
+            assertNotNull(changeScope);
+            List<Change> changes = changeScope.getChanges(fileName);
+            assertNotNull(changes);
+            assertEquals(1, changes.size());
+            Change change = changes.get(0);
+            assertEquals(fileName, change.getFilename());
+            assertEquals(ChangeType.DELETE, change.getType());
+            Set<Integer> linesChanged = change.getLinesChanged();
+            assertNotNull(linesChanged);
+            assertEquals(2, linesChanged.size());
+            assertTrue(linesChanged.contains(10));
+            assertTrue(linesChanged.contains(11));
+        }
     }
 
     @Test
     public void testComputeChangeScopeOfCliGitDiffOutput_nonExistingChanges() throws SourceControlException {
-        mockStatic(GitDiffRunner.class);
-
         Diff diff = getChangeScopeResolverDiff();
 
-        when(GitDiffRunner.diff(any(), any())).thenReturn(singletonList(diff));
+        try (MockedStatic<GitDiffRunner> mockedGitDiffRunner = mockStatic(GitDiffRunner.class)) {
+            mockedGitDiffRunner.when(() -> GitDiffRunner.diff(any(), any())).thenReturn(singletonList(diff));
 
-        RevisionScope<ObjectId> scope = revisionResolver.resolve(DiffConstants.LATEST_COMMIT, DiffConstants.LOCAL_CHANGES_NOT_COMMITTED);
-        ChangeScope<Change> changeScope = changeScopeResolver.getChangeScope(scope);
+            RevisionScope<ObjectId> scope = revisionResolver.resolve(DiffConstants.LATEST_COMMIT, DiffConstants.LOCAL_CHANGES_NOT_COMMITTED);
+            ChangeScope<Change> changeScope = changeScopeResolver.getChangeScope(scope);
 
-        String fileName = "com/sandboni/core/scm/resolvers/SomeNonExistingChangeScopeResolver.java";
-        assertNotNull(changeScope);
-        List<Change> changes = changeScope.getChanges(fileName);
-        assertNull(changes);
+            String fileName = "com/sandboni/core/scm/resolvers/SomeNonExistingChangeScopeResolver.java";
+            assertNotNull(changeScope);
+            List<Change> changes = changeScope.getChanges(fileName);
+            assertNull(changes);
+        }
     }
 
     @Test(expected = SourceControlRuntimeException.class)
     public void testComputeChangeScopeOfCliGitDiffOutput_nonExistingFile() throws SourceControlException {
-        mockStatic(GitDiffRunner.class);
-
         Diff diff = getChangeScopeNonExistingFile();
 
-        when(GitDiffRunner.diff(any(), any())).thenReturn(singletonList(diff));
+        try (MockedStatic<GitDiffRunner> mockedGitDiffRunner = mockStatic(GitDiffRunner.class)) {
+            mockedGitDiffRunner.when(() -> GitDiffRunner.diff(any(), any())).thenReturn(singletonList(diff));
 
-        RevisionScope<ObjectId> scope = revisionResolver.resolve(DiffConstants.LATEST_COMMIT, DiffConstants.LOCAL_CHANGES_NOT_COMMITTED);
-        ChangeScope<Change> changeScope = changeScopeResolver.getChangeScope(scope);
+            RevisionScope<ObjectId> scope = revisionResolver.resolve(DiffConstants.LATEST_COMMIT, DiffConstants.LOCAL_CHANGES_NOT_COMMITTED);
+            ChangeScope<Change> changeScope = changeScopeResolver.getChangeScope(scope);
 
-        assertTrue(true);
+            assertTrue(true);
+        }
     }
 
     @Test
     public void testComputeChangeScopeOfCliGitDiffOutput_TwoDiffsMultipleHunks() throws SourceControlException {
-        mockStatic(GitDiffRunner.class);
-
         Diff diff1 = getChangeScopeResolverDiff();
         Diff diff2 = getProcessorDiff();
 
-        when(GitDiffRunner.diff(any(), any())).thenReturn(Arrays.asList(diff1, diff2));
+        try (MockedStatic<GitDiffRunner> mockedGitDiffRunner = mockStatic(GitDiffRunner.class)) {
+            mockedGitDiffRunner.when(() -> GitDiffRunner.diff(any(), any())).thenReturn(Arrays.asList(diff1, diff2));
 
-        RevisionScope<ObjectId> scope = revisionResolver.resolve("fc776fe5e50", "e6f7c3d2954d6");
-        ChangeScope<Change> changeScope = changeScopeResolver.getChangeScope(scope);
+            RevisionScope<ObjectId> scope = revisionResolver.resolve("fc776fe5e50", "e6f7c3d2954d6");
+            ChangeScope<Change> changeScope = changeScopeResolver.getChangeScope(scope);
 
+            String fileName1 = "com/sandboni/core/scm/resolvers/ChangeScopeResolver.java";
+            String fileName2 = "com/sandboni/core/engine/Processor.java";
 
-        String fileName1 = "com/sandboni/core/scm/resolvers/ChangeScopeResolver.java";
-        String fileName2 = "com/sandboni/core/engine/Processor.java";
+            assertNotNull(changeScope);
+            List<Change> changes1 = changeScope.getChanges(fileName1);
+            assertNotNull(changes1);
+            assertEquals(1, changes1.size());
 
-        assertNotNull(changeScope);
-        List<Change> changes1 = changeScope.getChanges(fileName1);
-        assertNotNull(changes1);
-        assertEquals(1, changes1.size());
+            List<Change> changes2 = changeScope.getChanges(fileName2);
+            assertNotNull(changes2);
+            assertEquals(3, changes2.size());
 
-        List<Change> changes2 = changeScope.getChanges(fileName2);
-        assertNotNull(changes2);
-        assertEquals(3, changes2.size());
+            Change added = changes2.get(0);
+            assertEquals(ChangeType.ADD, added.getType());
+            assertEquals(4, added.getLinesChanged().size());
 
-        Change added = changes2.get(0);
-        assertEquals(ChangeType.ADD, added.getType());
-        assertEquals(4, added.getLinesChanged().size());
+            Change deleted = changes2.get(1);
+            assertEquals(ChangeType.DELETE, deleted.getType());
+            assertEquals(3, deleted.getLinesChanged().size());
 
-        Change deleted = changes2.get(1);
-        assertEquals(ChangeType.DELETE, deleted.getType());
-        assertEquals(3, deleted.getLinesChanged().size());
-
-        Change modified = changes2.get(2);
-        assertEquals(ChangeType.MODIFY, modified.getType());
-        assertEquals(2, modified.getLinesChanged().size());
-
+            Change modified = changes2.get(2);
+            assertEquals(ChangeType.MODIFY, modified.getType());
+            assertEquals(2, modified.getLinesChanged().size());
+        }
     }
 
 

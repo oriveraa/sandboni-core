@@ -79,7 +79,7 @@ public class GitDiffRunner {
         return command.toArray(new String[0]);
     }
 
-    private static void addFileTypeFilters(List<String> command) {
+    static void addFileTypeFilters(List<String> command) {
         // filter only ".java" and ".feature" files
         command.add("--");
         command.add("\"**/*" + FileExtensions.JAVA.extension() + "\"");

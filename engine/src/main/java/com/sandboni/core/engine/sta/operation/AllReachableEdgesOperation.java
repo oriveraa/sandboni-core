@@ -2,7 +2,6 @@ package com.sandboni.core.engine.sta.operation;
 
 import com.sandboni.core.engine.sta.graph.Edge;
 import com.sandboni.core.engine.sta.graph.vertex.Vertex;
-import org.jgrapht.DirectedGraph;
 import org.jgrapht.Graph;
 import org.jgrapht.GraphPath;
 import org.jgrapht.alg.shortestpath.AllDirectedPaths;
@@ -24,7 +23,7 @@ public class AllReachableEdgesOperation extends AbstractGraphOperation<SetResult
     public SetResult<Edge> execute(Graph<Vertex, Edge> graph) {
         return new SetResult<>(emptyIfFalse(graph.containsVertex(START_VERTEX) && graph.containsVertex(END_VERTEX),
                 () -> {
-                    AllDirectedPaths<Vertex, Edge> algorithm = new AllDirectedPaths<>((DirectedGraph<Vertex, Edge>) graph);
+                    AllDirectedPaths<Vertex, Edge> algorithm = new AllDirectedPaths<>(graph);
                     List<GraphPath<Vertex, Edge>> ways = algorithm.getAllPaths(END_VERTEX, START_VERTEX, true, MAX_PATH_LENGTH);
                     return ways.stream().flatMap(w -> w.getEdgeList().stream()).distinct();
                 }));

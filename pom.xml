@@ -2,7 +2,7 @@
     <modelVersion>4.0.0</modelVersion>
     <groupId>com.github.jpmorganchase.sandboni</groupId>
     <artifactId>sandboni-core</artifactId>
-    <version>1.1.39-SNAPSHOT</version>
+    <version>1.1.45-SNAPSHOT</version>
     <packaging>pom</packaging>
 
     <modules>
@@ -26,49 +26,53 @@
     </licenses>
 
     <properties>
-        <java.version>1.8</java.version>
+        <java.version>21</java.version>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <maven.build.timestamp.format>yyyy.MM.dd-HH.mm.ss</maven.build.timestamp.format>
         <project.build.timestamp>${maven.build.timestamp}</project.build.timestamp>
-        <mvn.compiler.source>1.8</mvn.compiler.source>
-        <mvn.compiler.target>1.8</mvn.compiler.target>
+        <mvn.compiler.source>21</mvn.compiler.source>
+        <mvn.compiler.target>21</mvn.compiler.target>
         <jacoco.it.execution.data.file>${project.build.directory}/coverage-reports/jacoco-it.exec</jacoco.it.execution.data.file>
         <jacoco.ut.execution.data.file>${project.build.directory}/coverage-reports/jacoco-ut.exec</jacoco.ut.execution.data.file>
 
         <!--versions-->
-        <maven-compiler-plugin.version>3.8.0</maven-compiler-plugin.version>
-        <flatten-maven-plugin.version>1.0.1</flatten-maven-plugin.version>
-        <maven-surefire-plugin.version>2.22.1</maven-surefire-plugin.version>
+        <maven-compiler-plugin.version>3.13.0</maven-compiler-plugin.version>
+        <flatten-maven-plugin.version>1.6.0</flatten-maven-plugin.version>
+        <maven-surefire-plugin.version>3.2.5</maven-surefire-plugin.version>
         <cucumber.version>1.2.5</cucumber.version>
-        <org.jacoco.version>0.8.3</org.jacoco.version>
-        <bcel.version>6.5.0</bcel.version>
-        <slf4j.version>1.7.25</slf4j.version>
-        <org.jgrapht.version>1.0.1</org.jgrapht.version>
-        <commons-io.version>2.5</commons-io.version>
-        <gson.version>2.8.5</gson.version>
-        <httpclient.version>4.5.13</httpclient.version>
+        <org.jacoco.version>0.8.12</org.jacoco.version>
+        <bcel.version>6.10.0</bcel.version>
+        <slf4j.version>1.7.36</slf4j.version>
+        <org.jgrapht.version>1.5.2</org.jgrapht.version>
+        <commons-io.version>2.16.1</commons-io.version>
+        <gson.version>2.11.0</gson.version>
+        <httpclient.version>4.5.14</httpclient.version>
         <hamcrest-library.version>1.3</hamcrest-library.version>
         <javax.ws.rs.version>1.0</javax.ws.rs.version>
-        <javax.ws.rs-api.version>2.1</javax.ws.rs-api.version>
-        <mockserver-netty.version>3.9.1</mockserver-netty.version>
-        <jmh.version>1.19</jmh.version>
-        <logback-classic.version>1.2.3</logback-classic.version>
-        <org.eclipse.jgit.version>5.3.1.201904271842-r</org.eclipse.jgit.version>
-        <org.eclipse.jgit.junit.version>5.1.3.201810200350-r</org.eclipse.jgit.junit.version>
+        <javax.ws.rs-api.version>2.1.1</javax.ws.rs-api.version>
+        <mockserver-netty.version>5.15.0</mockserver-netty.version>
+        <jmh.version>1.37</jmh.version>
+        <logback-classic.version>1.2.13</logback-classic.version>
+        <org.eclipse.jgit.version>6.7.0.202309050840-r</org.eclipse.jgit.version>
+        <org.eclipse.jgit.junit.version>6.7.0.202309050840-r</org.eclipse.jgit.junit.version>
         <validation-api.version>2.0.1.Final</validation-api.version>
-        <junit.version>4.13.1</junit.version>
-        <junit.jupiter.version>5.7.0</junit.jupiter.version>
-        <junit.vintage.version>5.7.0</junit.vintage.version>
+        <junit.version>4.13.2</junit.version>
+        <junit.jupiter.version>5.10.2</junit.jupiter.version>
+        <junit.vintage.version>5.10.2</junit.vintage.version>
         <sonar-maven-plugin.version>3.7.0.1746</sonar-maven-plugin.version>
         <nexus-staging-maven-plugin.version>1.6.8</nexus-staging-maven-plugin.version>
         <maven-source-plugin.version>3.0.1</maven-source-plugin.version>
-        <maven-javadoc-plugin.version>2.10.4</maven-javadoc-plugin.version>
+        <maven-javadoc-plugin.version>3.6.3</maven-javadoc-plugin.version>
         <maven-gpg-plugin.version>1.6</maven-gpg-plugin.version>
-        <dependency-check-maven.version>5.3.0</dependency-check-maven.version>
+        <dependency-check-maven.version>10.0.3</dependency-check-maven.version>
         <maven-release-plugin.version>2.5.3</maven-release-plugin.version>
-        <spring.version>2.0.5.RELEASE</spring.version>
-        <powermock.version>1.7.3</powermock.version>
-        <lombok.version>1.18.0</lombok.version>
+        <spring.version>2.7.18</spring.version>
+        <powermock.version>2.0.9</powermock.version>
+        <lombok.version>1.18.34</lombok.version>
+        <mockito.version>5.11.0</mockito.version>
+        <byte-buddy.version>1.14.12</byte-buddy.version>
+        <jaxb-api.version>2.3.1</jaxb-api.version>
+        <jaxb-runtime.version>2.3.9</jaxb-runtime.version>
 
         <!-- SonarCloud -->
         <sonar.host.url>https://sonarcloud.io</sonar.host.url>
@@ -81,6 +85,21 @@
         <sonar.jacoco.reportPath>${project.build.directory}/jacoco.exec</sonar.jacoco.reportPath>
         <owasp.suppressionFile>suppressed.xml</owasp.suppressionFile>
     </properties>
+
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>net.bytebuddy</groupId>
+                <artifactId>byte-buddy</artifactId>
+                <version>${byte-buddy.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>net.bytebuddy</groupId>
+                <artifactId>byte-buddy-agent</artifactId>
+                <version>${byte-buddy.version}</version>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
 
     <profiles>
         <profile>
@@ -176,16 +195,13 @@
                 <version>${org.jacoco.version}</version>
                 <executions>
                     <execution>
-                        <id>default-instrument</id>
+                        <id>prepare-agent</id>
                         <goals>
-                            <goal>instrument</goal>
+                            <goal>prepare-agent</goal>
                         </goals>
-                    </execution>
-                    <execution>
-                        <id>default-restore-instrumented-classes</id>
-                        <goals>
-                            <goal>restore-instrumented-classes</goal>
-                        </goals>
+                        <configuration>
+                            <destFile>${sonar.jacoco.reportPath}</destFile>
+                        </configuration>
                     </execution>
                     <execution>
                         <id>report</id>
@@ -204,9 +220,12 @@
                 <artifactId>maven-surefire-plugin</artifactId>
                 <version>${maven-surefire-plugin.version}</version>
                 <configuration>
-                    <systemPropertyVariables>
-                        <jacoco-agent.destfile>${sonar.jacoco.reportPath}</jacoco-agent.destfile>
-                    </systemPropertyVariables>
+                    <argLine>
+                        @{argLine}
+                        --add-opens java.base/java.lang=ALL-UNNAMED
+                        --add-opens java.base/java.lang.reflect=ALL-UNNAMED
+                        --add-opens java.base/java.util=ALL-UNNAMED
+                    </argLine>
                 </configuration>
             </plugin>
             <plugin>
@@ -288,6 +307,22 @@
             <groupId>org.mock-server</groupId>
             <artifactId>mockserver-netty</artifactId>
             <version>${mockserver-netty.version}</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>javax.xml.bind</groupId>
+            <artifactId>jaxb-api</artifactId>
+            <version>${jaxb-api.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.glassfish.jaxb</groupId>
+            <artifactId>jaxb-runtime</artifactId>
+            <version>${jaxb-runtime.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.mockito</groupId>
+            <artifactId>mockito-core</artifactId>
+            <version>${mockito.version}</version>
             <scope>test</scope>
         </dependency>
         <dependency>

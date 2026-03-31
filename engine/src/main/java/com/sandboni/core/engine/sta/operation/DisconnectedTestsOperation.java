@@ -3,7 +3,6 @@ package com.sandboni.core.engine.sta.operation;
 import com.sandboni.core.engine.sta.graph.Edge;
 import com.sandboni.core.engine.sta.graph.vertex.TestVertex;
 import com.sandboni.core.engine.sta.graph.vertex.Vertex;
-import org.jgrapht.DirectedGraph;
 import org.jgrapht.Graph;
 
 import java.util.*;
@@ -31,8 +30,6 @@ public class DisconnectedTestsOperation extends AbstractGraphOperation<SetResult
 
     @Override
     public SetResult<TestVertex> execute(Graph<Vertex, Edge> graph) {
-        DirectedGraph<Vertex, Edge> directedGraph = (DirectedGraph<Vertex, Edge>) graph;
-
         //getting only the not-ignored and unrelated tests
         Predicate<TestVertex> unRelatedPredicate = t -> !t.isIgnore() && !relatedTests.contains(t);
         Stream<TestVertex> notRelatedTests = allTests.parallelStream().filter(unRelatedPredicate);
@@ -52,8 +49,8 @@ public class DisconnectedTestsOperation extends AbstractGraphOperation<SetResult
                         found = true;
                         break;
                     } else {
-                        Set<Edge> edges = directedGraph.incomingEdgesOf(v);
-                        edges.forEach(e -> stack.push(e.getSource()));
+                        Set<Edge> edges = graph.incomingEdgesOf(v);
+                        edges.stream().map(graph::getEdgeSource).forEach(stack::push);
                     }
                 }
             }

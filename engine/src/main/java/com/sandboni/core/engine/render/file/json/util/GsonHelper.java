@@ -1,10 +1,7 @@
 package com.sandboni.core.engine.render.file.json.util;
 
 import com.google.gson.Gson;
-import com.google.gson.reflect.TypeToken;
 import com.sandboni.core.engine.render.file.FormatHelper;
-
-import java.lang.reflect.Type;
 
 public class GsonHelper implements FormatHelper {
 
@@ -16,8 +13,7 @@ public class GsonHelper implements FormatHelper {
 
     @Override
     public <T> String marshal(T obj) {
-        Type type = new TypeToken<T>(){}.getType();
-        return gson.toJson(obj, type);
+        return gson.toJson(obj);
     }
 
 }
